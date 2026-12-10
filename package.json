@@ -4,18 +4,33 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 8013 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 8014 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 8013 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 8014 --strictPort",
+    "test": "vitest run",
+    "lint": "eslint src tests scripts vite.config.js vitest.config.js",
+    "bench": "node scripts/benchmark.mjs",
+    "bugs": "node scripts/reproduce-bugs.mjs"
   },
   "dependencies": {
     "vue": "3.5.42"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "6.0.8",
-    "vite": "8.4.2"
+    "@vue/test-utils": "2.4.11",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
+    "vite": "8.4.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
+  },
+  "overrides": {
+    "glob": "15.0.3",
+    "minimatch": "11.0.12"
   }
 }

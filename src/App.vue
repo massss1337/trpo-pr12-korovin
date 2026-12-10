@@ -18,7 +18,7 @@ onMounted(loadItems)
 <template>
   <main>
     <header>
-      <p class="eyebrow">Практическая работа №13 · Vue 3 · Composition API</p>
+      <p class="eyebrow">Практическая работа №14 · Vue 3 · Composition API</p>
       <h1>Менеджер задач</h1>
       <p>Планируй задачи и отслеживай их выполнение.</p>
     </header>
@@ -36,6 +36,7 @@ onMounted(loadItems)
         <select :value="source" @change="changeSource($event.target.value)">
           <option value="items.json">Исходные задачи №12</option>
           <option value="migration/items.json">Дополнительные элементы №13</option>
+          <option value="quality/broken_items.json">Данные с пропущенными полями №14</option>
         </select>
       </label>
       <div class="actions">

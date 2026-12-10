@@ -6,17 +6,17 @@ export function normalizeItems(rows) {
       throw new Error('Идентификаторы задач должны быть уникальными положительными числами.')
     }
     ids.add(row.id)
-    if (typeof row.title !== 'string' || !row.title.trim()) throw new Error('У задачи отсутствует название.')
+    const title = typeof row.title === 'string' && row.title.trim() ? row.title.trim() : 'Без названия'
     const status = row.status ?? (row.active === true ? 'doing' : 'new')
     if (!['new', 'doing', 'done'].includes(status)) throw new Error('Неизвестный статус задачи.')
     const priority = row.priority ?? 1
     if (![1, 2, 3].includes(priority)) throw new Error('Неверный приоритет задачи.')
-    return { id: row.id, title: row.title.trim(), status, priority }
+    return { id: row.id, title, status, priority, searchTitle: title.toLocaleLowerCase('ru') }
   })
 }
 
 export function filterItems(items, filter, query) {
   const normalized = query.trim().toLocaleLowerCase('ru')
   return items.filter(item => (filter === 'all' || item.status === filter) &&
-    item.title.toLocaleLowerCase('ru').includes(normalized))
+    (item.searchTitle ?? item.title.toLocaleLowerCase('ru')).includes(normalized))
 }
