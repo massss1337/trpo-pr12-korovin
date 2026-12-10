@@ -1,0 +1,24 @@
+{
+  "method": "Node performance.now, 5 прогревов, медиана 15 измерений. До — filterItems из №13 (снимок scripts/baseline-items.js), после — версия №14 с предвычисленным searchTitle. В обеих версиях computed, три чтения результата. Измеряется вычисление фильтра без DOM и сети; нормализация данных вне измеряемого участка.",
+  "node": "v24.21.0",
+  "results": [
+    {
+      "case": "filter_1000",
+      "items": 1000,
+      "switches": 1,
+      "before_ms": 0.2019160000000042,
+      "after_ms": 0.021459000000000117,
+      "before_calls": 1,
+      "after_calls": 1
+    },
+    {
+      "case": "rapid_filter_switch",
+      "items": 1000,
+      "switches": 50,
+      "before_ms": 9.127958000000007,
+      "after_ms": 0.6191249999999968,
+      "before_calls": 50,
+      "after_calls": 50
+    }
+  ]
+}

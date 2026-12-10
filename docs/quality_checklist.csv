@@ -1,0 +1,7 @@
+check;status;подтверждение
+Console without errors;выполнено;компонентные сценарии без console.warn/error, повторить Console в браузере
+Stable keys;выполнено;ItemList key=item.id, npm run bugs
+No prop mutation;выполнено;события и тест неизменности объектов, ESLint
+Build passes;выполнено;npm run build
+Error state exists;выполнено;тест HTTP-ошибки и повторной загрузки
+Tests pass;выполнено;npm test
