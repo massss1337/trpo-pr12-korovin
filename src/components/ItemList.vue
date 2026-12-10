@@ -1,14 +1,7 @@
-<script>
+<script setup>
 import ItemCard from './ItemCard.vue'
-
-export default {
-  components: { ItemCard },
-  props: {
-    items: { type: Array, required: true },
-    statuses: { type: Array, required: true },
-  },
-  emits: ['remove', 'change-status'],
-}
+defineProps({ items: { type: Array, required: true }, statuses: { type: Array, required: true } })
+defineEmits(['remove', 'change-status'])
 </script>
 
 <template>

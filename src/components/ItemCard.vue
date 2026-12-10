@@ -1,11 +1,6 @@
-<script>
-export default {
-  props: {
-    item: { type: Object, required: true },
-    statuses: { type: Array, required: true },
-  },
-  emits: ['remove', 'change-status'],
-}
+<script setup>
+defineProps({ item: { type: Object, required: true }, statuses: { type: Array, required: true } })
+defineEmits(['remove', 'change-status'])
 </script>
 
 <template>

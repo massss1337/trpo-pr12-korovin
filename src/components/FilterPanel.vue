@@ -1,12 +1,6 @@
-<script>
-export default {
-  props: {
-    filters: { type: Array, required: true },
-    selected: { type: String, required: true },
-    query: { type: String, required: true },
-  },
-  emits: ['change-filter', 'change-query'],
-}
+<script setup>
+defineProps({ filters: { type: Array, required: true }, selected: { type: String, required: true }, query: { type: String, required: true } })
+defineEmits(['change-filter', 'change-query'])
 </script>
 
 <template>

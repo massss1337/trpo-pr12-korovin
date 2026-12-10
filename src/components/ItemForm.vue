@@ -1,24 +1,18 @@
-<script>
-export default {
-  props: { statuses: { type: Array, required: true } },
-  emits: ['create'],
-  data() {
-    return { title: '', status: 'new', priority: 1, titleError: '' }
-  },
-  methods: {
-    submit() {
-      const title = this.title.trim()
-      if (!title) {
-        this.titleError = 'Введи название задачи.'
-        return
-      }
-      if (!this.statuses.some(status => status.id === this.status)) return
-      if (![1, 2, 3].includes(this.priority)) return
-      this.$emit('create', { title, status: this.status, priority: this.priority })
-      this.title = ''
-      this.titleError = ''
-    },
-  },
+<script setup>
+import { ref } from 'vue'
+const props = defineProps({ statuses: { type: Array, required: true } })
+const emit = defineEmits(['create'])
+const title = ref('')
+const status = ref('new')
+const priority = ref(1)
+const titleError = ref('')
+function submit() {
+  const normalized = title.value.trim()
+  if (!normalized) { titleError.value = 'Введи название задачи.'; return }
+  if (!props.statuses.some(option => option.id === status.value) || ![1, 2, 3].includes(priority.value)) return
+  emit('create', { title: normalized, status: status.value, priority: priority.value })
+  title.value = ''
+  titleError.value = ''
 }
 </script>
 
